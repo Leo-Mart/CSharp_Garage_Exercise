@@ -1,0 +1,30 @@
+﻿using Garagev1.Garages;
+using Garagev1.UI;
+using Garagev1.Utilities;
+using Garagev1.Vehicles;
+
+Menu.DisplaySplash();
+
+string userSelection;
+do
+{
+  Menu.DisplayStartMenu();
+
+  userSelection = Utilities.ValidateStringInput();
+
+  switch (userSelection)
+  {
+    case "1":
+      Garage newGarage = Menu.DisplayCreateGarageMenu();
+      newGarage.ListAllVehicles();
+      break;
+    case "9":
+      break;
+    default:
+      Console.WriteLine("Unrecoqnized command, try again.");
+      break;
+  }
+  
+} while (userSelection !="9");
+
+
