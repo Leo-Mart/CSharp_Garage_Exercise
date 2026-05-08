@@ -10,7 +10,7 @@ do
 {
   Menu.DisplayStartMenu();
 
-  userSelection = Utilities.ValidateStringInput();
+  userSelection = InputUtils.ValidateStringInput();
 
   switch (userSelection)
   {

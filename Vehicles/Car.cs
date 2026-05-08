@@ -5,9 +5,16 @@ namespace Garagev1.Vehicles;
 public class Car : Vehicle
 {
 
-  private int _numberOfDoors;
+  private int numberOfDoors;
 
-  public int NumberOfDoors {get; set;}
+  public int NumberOfDoors
+  {
+    get {return numberOfDoors;}
+    set
+    {
+      numberOfDoors = value;
+    }
+  }
 
   public Car(string registryNumber, string color, int numberOfWheels, int numberOfDoors) : base(registryNumber, color, numberOfWheels)
   {
@@ -16,6 +23,6 @@ public class Car : Vehicle
 
   public override string DisplayDetails()
   {
-    return $"{RegistryNumber} {Color} {NumberOfWheels} {NumberOfDoors}";
+    return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nNumber of Doors: {NumberOfDoors}";
   }
 }

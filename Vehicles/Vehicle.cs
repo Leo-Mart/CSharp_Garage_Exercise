@@ -9,21 +9,43 @@ public class Vehicle
   private int numberOfWheels;
  
 
-  public string RegistryNumber {get; set;}
-  public string Color {get; set;}
-  public int NumberOfWheels {get; set;}
+  public string RegistryNumber
+  {
+    get {return registryNumber;}
+    set
+    {
+      registryNumber = value;
+    }
+  }
+  public string Color
+  {
+    get {return color;}
+    set
+    {
+      color = value;
+    }
+  }
+  
+  public int NumberOfWheels
+  {
+    get {return numberOfWheels;}
+    set
+    {
+      numberOfWheels = value;
+    }
+  }
 
 
   public Vehicle(string registryNumber, string color, int numberOfWheels)
   {
-    this.Color = color;
-    this.RegistryNumber = registryNumber;
-    this.NumberOfWheels = numberOfWheels;
+    Color = color;
+    RegistryNumber = registryNumber;
+    NumberOfWheels = numberOfWheels;
     
   } 
 
   public virtual string DisplayDetails()
   {
-    return $"{RegistryNumber} {Color} {NumberOfWheels}";
+    return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\n";
   }
 }

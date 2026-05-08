@@ -1,0 +1,26 @@
+using System;
+
+namespace Garagev1.Vehicles;
+
+public class Airplane : Vehicle
+{
+  private int length;
+
+  public int Length
+  {
+    get {return length;}
+    set
+    {
+      length = value;
+    }
+  }
+  public Airplane(string registryNumber, string color, int numberOfWheels, int length) : base(registryNumber, color, numberOfWheels)
+  {
+    Length = length;
+  }
+
+  public override string DisplayDetails()
+  {
+    return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nTotal Length: {Length}";
+  }
+}

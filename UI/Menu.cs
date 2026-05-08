@@ -1,4 +1,5 @@
 using System;
+using System.Numerics;
 using Garagev1.Garages;
 using Garagev1.Utilities;
 using Garagev1.Vehicles;
@@ -31,13 +32,13 @@ public class Menu
   {
     Console.WriteLine("How many vehicles should the garage fit?");
 
-    int garageSize = Utilities.Utilities.ValidateIntInput();
+    int garageSize = InputUtils.ValidateIntInput();
 
     Garage garage = new Garage(garageSize);
 
     Console.WriteLine("Would you like to add vehicles as well? yes/no");
 
-    string choice = Utilities.Utilities.ValidateStringInput();
+    string choice = InputUtils.ValidateStringInput();
 
     if (choice == "no")
     {
@@ -49,49 +50,81 @@ public class Menu
     Console.WriteLine("How many vehicles would you like to add?.");
     Console.WriteLine($"Enter a number between 1 and {garageSize}");
 
-    int numberOfVehicles = Utilities.Utilities.ValidateIntInput();
+    int numberOfVehicles = InputUtils.ValidateIntInput();
 
     if (numberOfVehicles > garageSize)
     {
       Console.WriteLine("Nope that is bigger than the garage.");
-      // handle this gracefully
+      //TODO: handle this gracefully
       return garage;
     } else if (numberOfVehicles < 0)
     {
-      Console.WriteLine("Nope. You can add negative amount of vehicles");
-      // handle this gracefully.
+      Console.WriteLine("Nope. You can't add negative amount of vehicles");
+      //TODO: handle this gracefully.
       return garage;
     }
 
-    for (int i = 1; i <= garageSize; i++)
+    for (int i = 1; i <= numberOfVehicles; i++)
     {
+      Console.WriteLine($"Entering info for vehicle {i} of {numberOfVehicles}");
       Console.WriteLine("What type of vehicle is it? ");
-      string vehicleType = Utilities.Utilities.ValidateStringInput();
+      string vehicleType = InputUtils.ValidateStringInput();
 
       Console.WriteLine("Enter a registry number for the vehicle: ");
-      string registryNumber = Utilities.Utilities.ValidateStringInput();
+      string registryNumber = InputUtils.ValidateStringInput();
 
       Console.WriteLine("Enter a color for the vehicle: ");
-      string color = Utilities.Utilities.ValidateStringInput();
+      string color = InputUtils.ValidateStringInput();
 
       Console.WriteLine("Enter the number of wheels for the vehicle: ");
-      int numberOfWheels = Utilities.Utilities.ValidateIntInput();
+      int numberOfWheels = InputUtils.ValidateIntInput();
 
       switch (vehicleType)
       {
         case "car":
           Console.WriteLine("Enter the number of doors for the car: ");
-          int numberOfDoors = Utilities.Utilities.ValidateIntInput();
+          int numberOfDoors = InputUtils.ValidateIntInput();
           Car newCar = new Car(registryNumber, color, numberOfWheels, numberOfDoors);
           garage.Vehicles[i-1] = newCar;
           break;
+        case "motorcycle":
+          Console.WriteLine("Enter the brand of the motorcycle:");
+          string mcBrand = InputUtils.ValidateStringInput();
+          Motorcycle newMotorcycle = new Motorcycle(registryNumber, color, numberOfWheels, mcBrand);
+          garage.Vehicles[i-1] = newMotorcycle;
+          break;
+        case "airplane":
+          Console.WriteLine("Enter the length of the airplane(use whole numbers): ");
+          int planeLength = InputUtils.ValidateIntInput();
+          Airplane newAirplane = new Airplane(registryNumber, color, numberOfWheels, planeLength);
+          garage.Vehicles[i-1] = newAirplane;
+          break;
+        case "bus":
+          Console.WriteLine("Enter the amount of seats on the buss: ");
+          int amountOfSeats = InputUtils.ValidateIntInput();
+          Bus newBus = new Bus(registryNumber, color, numberOfWheels, amountOfSeats);
+          garage.Vehicles[i-1] = newBus;
+          break;
+        case "boat":
+          Console.WriteLine("Does the boat have sails(yes/no)?");
+          choice = InputUtils.ValidateStringInput();
+          bool hasSails = false;
+          if (choice == "yes")
+          {
+            hasSails = true;
+          }
+         
+          Boat newBoat = new Boat(registryNumber, color, numberOfWheels, hasSails);
+          garage.Vehicles[i-1] = newBoat;          
+          break;
+        
         default:
-          Console.WriteLine("Only car is implemented ");
+          Console.WriteLine("Did not recognize that vehicle type, try again.");
           break;
       }         
     }
 
-    Console.WriteLine("New Garage successfully made!");
+    Console.WriteLine("New Garage successfully made!\n");
     return garage;   
     
   }

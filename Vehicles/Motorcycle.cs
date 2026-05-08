@@ -1,0 +1,26 @@
+using System;
+
+namespace Garagev1.Vehicles;
+
+public class Motorcycle : Vehicle
+{
+  private string brand;
+
+  public string Brand
+  {
+    get {return brand;}
+    set
+    {
+      brand = value;
+    }
+  }
+  public Motorcycle(string registryNumber, string color, int numberOfWheels, string brand) : base(registryNumber, color, numberOfWheels)
+  {
+    this.Brand = brand;
+  }
+
+  public override string DisplayDetails()
+  {
+    return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nMotorcycle Brand: {Brand}";
+  }
+}
