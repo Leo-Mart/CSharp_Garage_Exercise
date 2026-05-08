@@ -8,7 +8,7 @@ internal class InputUtils
   public static string ValidateStringInput()
   {
     Console.Write(">  ");
-    string? userInput = Console.ReadLine();
+    string? userInput = Console.ReadLine() ?? "";
 
     if (string.IsNullOrEmpty(userInput))
     {

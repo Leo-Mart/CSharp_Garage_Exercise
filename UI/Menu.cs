@@ -28,7 +28,7 @@ public class Menu
     Console.WriteLine("9: Quit application");
   }
 
-  public static Garage DisplayCreateGarageMenu()
+  public static Garage HandleCreateGarage()
   {
     Console.WriteLine("How many vehicles should the garage fit?");
 
@@ -57,7 +57,8 @@ public class Menu
       Console.WriteLine("Nope that is bigger than the garage.");
       //TODO: handle this gracefully
       return garage;
-    } else if (numberOfVehicles < 0)
+    }
+    else if (numberOfVehicles < 0)
     {
       Console.WriteLine("Nope. You can't add negative amount of vehicles");
       //TODO: handle this gracefully.
@@ -67,85 +68,133 @@ public class Menu
     for (int i = 1; i <= numberOfVehicles; i++)
     {
       Console.WriteLine($"Entering info for vehicle {i} of {numberOfVehicles}");
-      Console.WriteLine("What type of vehicle is it? ");
-      string vehicleType = InputUtils.ValidateStringInput();
-
-      Console.WriteLine("Enter a registry number for the vehicle: ");
-      string registryNumber = InputUtils.ValidateStringInput();
-
-      Console.WriteLine("Enter a color for the vehicle: ");
-      string color = InputUtils.ValidateStringInput();
-
-      Console.WriteLine("Enter the number of wheels for the vehicle: ");
-      int numberOfWheels = InputUtils.ValidateIntInput();
-
-      switch (vehicleType)
-      {
-        case "car":
-          Console.WriteLine("Enter the number of doors for the car: ");
-          int numberOfDoors = InputUtils.ValidateIntInput();
-          Car newCar = new Car(registryNumber, color, numberOfWheels, numberOfDoors);
-          garage.Vehicles[i-1] = newCar;
-          break;
-        case "motorcycle":
-          Console.WriteLine("Enter the brand of the motorcycle:");
-          string mcBrand = InputUtils.ValidateStringInput();
-          Motorcycle newMotorcycle = new Motorcycle(registryNumber, color, numberOfWheels, mcBrand);
-          garage.Vehicles[i-1] = newMotorcycle;
-          break;
-        case "airplane":
-          Console.WriteLine("Enter the length of the airplane(use whole numbers): ");
-          int planeLength = InputUtils.ValidateIntInput();
-          Airplane newAirplane = new Airplane(registryNumber, color, numberOfWheels, planeLength);
-          garage.Vehicles[i-1] = newAirplane;
-          break;
-        case "bus":
-          Console.WriteLine("Enter the amount of seats on the buss: ");
-          int amountOfSeats = InputUtils.ValidateIntInput();
-          Bus newBus = new Bus(registryNumber, color, numberOfWheels, amountOfSeats);
-          garage.Vehicles[i-1] = newBus;
-          break;
-        case "boat":
-          Console.WriteLine("Does the boat have sails(yes/no)?");
-          choice = InputUtils.ValidateStringInput();
-          bool hasSails = false;
-          if (choice == "yes")
-          {
-            hasSails = true;
-          }
-         
-          Boat newBoat = new Boat(registryNumber, color, numberOfWheels, hasSails);
-          garage.Vehicles[i-1] = newBoat;          
-          break;
-        
-        default:
-          Console.WriteLine("Did not recognize that vehicle type, try again.");
-          break;
-      }         
+      HandleAddNewVehicle(garage);
     }
 
     Console.WriteLine("New Garage successfully made!\n");
-    return garage;   
-    
+    return garage;
+
   }
 
-  public static void DisplayGarageMenu()
+  public static void DisplayGarageMenu(Garage g)
   {
-    Console.ForegroundColor = ConsoleColor.White;
-    Console.WriteLine("********************");
-    Console.WriteLine("* Select an action *");
-    Console.WriteLine("********************");
-    
-    Console.WriteLine("1: Add new vehicle");
-    Console.WriteLine("2: Remove vehicle");
-    Console.WriteLine("3: View all vehicles in the garage");
-    Console.WriteLine("4: List available vehicle types");
-    Console.WriteLine("5: Find vehicle by registrynumber");
-    Console.WriteLine("6: Find vehicle by search term");
-    Console.WriteLine("9: Quit application");
-    
 
+    bool showSubMenu = true;
+    string userSelection;
+    do
+    {
+      Console.ForegroundColor = ConsoleColor.White;
+      Console.WriteLine("********************");
+      Console.WriteLine("* Select an action *");
+      Console.WriteLine("********************");
+
+      Console.WriteLine("1: Add new vehicle");
+      Console.WriteLine("2: Remove vehicle");
+      Console.WriteLine("3: View all vehicles in the garage");
+      Console.WriteLine("4: List available vehicle types");
+      Console.WriteLine("5: Find vehicle by registrynumber");
+      Console.WriteLine("6: Find vehicle by search term");
+      Console.WriteLine("9: Quit application");
+
+      userSelection = InputUtils.ValidateStringInput();
+
+      switch (userSelection)
+      {
+        case "1":
+          HandleAddNewVehicle(g);
+          break;
+        case "2":
+          Console.WriteLine("Enter the registration number of the vehicle you would like to remove: ");
+          string regNumber = InputUtils.ValidateStringInput();
+          g.RemoveVehicleByRegistrationNUmber(regNumber);
+          break;
+        case "3":
+          g.ListAllVehicles();
+          break;
+        case "4":
+          g.CountVehicleTypes();
+          break;
+        case "5":
+          Console.WriteLine("Enter the registration number of the vehicle you would like to find: ");
+          regNumber = InputUtils.ValidateStringInput();
+          Vehicle foundVehicle = g.FindVehicleByRegistrationNumber(regNumber);
+          if (foundVehicle == null)
+          {
+            break;
+          }
+          Console.WriteLine(foundVehicle.DisplayDetails());
+          break;
+        case "6":
+          Console.WriteLine("Not yet implemented");
+          break;
+        case "9":
+          showSubMenu = false;
+          break;
+        default:
+          Console.WriteLine("Unrecoqnized command, try again.");
+          break;
+
+      }
+    } while (showSubMenu);
 
   }
 
+  public static void HandleAddNewVehicle(Garage g)
+  {
+    Console.WriteLine("What type of vehicle is it? ");
+    string vehicleType = InputUtils.ValidateStringInput();
+
+    Console.WriteLine("Enter a registry number for the vehicle: ");
+    string registryNumber = InputUtils.ValidateStringInput();
+
+    Console.WriteLine("Enter a color for the vehicle: ");
+    string color = InputUtils.ValidateStringInput();
+
+    Console.WriteLine("Enter the number of wheels for the vehicle: ");
+    int numberOfWheels = InputUtils.ValidateIntInput();
+
+    switch (vehicleType)
+    {
+      case "car":
+        Console.WriteLine("Enter the number of doors for the car: ");
+        int numberOfDoors = InputUtils.ValidateIntInput();
+        Car newCar = new Car(registryNumber, color, numberOfWheels, numberOfDoors);
+        g.AddNewVehicle(newCar);
+        break;
+      case "motorcycle":
+        Console.WriteLine("Enter the brand of the motorcycle:");
+        string mcBrand = InputUtils.ValidateStringInput();
+        Motorcycle newMotorcycle = new Motorcycle(registryNumber, color, numberOfWheels, mcBrand);
+        g.AddNewVehicle(newMotorcycle);
+        break;
+      case "airplane":
+        Console.WriteLine("Enter the length of the airplane(use whole numbers): ");
+        int planeLength = InputUtils.ValidateIntInput();
+        Airplane newAirplane = new Airplane(registryNumber, color, numberOfWheels, planeLength);
+        g.AddNewVehicle(newAirplane);
+        break;
+      case "bus":
+        Console.WriteLine("Enter the amount of seats on the buss: ");
+        int amountOfSeats = InputUtils.ValidateIntInput();
+        Bus newBus = new Bus(registryNumber, color, numberOfWheels, amountOfSeats);
+        g.AddNewVehicle(newBus);
+        break;
+      case "boat":
+        Console.WriteLine("Does the boat have sails(yes/no)?");
+        string choice = InputUtils.ValidateStringInput();
+        bool hasSails = false;
+        if (choice == "yes")
+        {
+          hasSails = true;
+        }
+
+        Boat newBoat = new Boat(registryNumber, color, numberOfWheels, hasSails);
+        g.AddNewVehicle(newBoat);
+        break;
+
+      default:
+        Console.WriteLine("Did not recognize that vehicle type, try again.");
+        break;
+    }
+  }
 }

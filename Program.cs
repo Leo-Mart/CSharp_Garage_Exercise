@@ -15,9 +15,9 @@ do
   switch (userSelection)
   {
     case "1":
-      Garage newGarage = Menu.DisplayCreateGarageMenu();
-      newGarage.ListAllVehicles();
-      break;
+      Garage newGarage = Menu.HandleCreateGarage();
+      Menu.DisplayGarageMenu(newGarage);
+      return;
     case "9":
       break;
     default:

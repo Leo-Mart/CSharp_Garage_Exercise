@@ -17,36 +17,126 @@ public class Garage
 
   public Garage(int sizeOfGarage)
   {
-    this.Vehicles = new Vehicle[sizeOfGarage];
-  }
-
-  public void CreateNewGarage()
-  {
-    
+    Vehicles = new Vehicle[sizeOfGarage];
   }
 
   public void ListAllVehicles()
   {
+    if (CheckForAvailableSpaces() == Vehicles.Length)
+    {
+      Console.WriteLine("There are currently no vehicles in the garage!");
+    }
+
     Console.WriteLine("Current Vehicles in the garage: ");
     foreach (var v in Vehicles)
     {
-      
+      if (v == null)
+      {
+        continue;
+      }
       Console.WriteLine(v.DisplayDetails());
 
     }
   }
 
-  // public void AddNewVehicle(Vehicle newVehicle)
-  // {
-  //   for (int i = 0; i < Vehicles.Length; i++)
-  //   {
-  //     if (Vehicles[i] == null)
-  //     {
-  //       Vehicles[i] = newVehicle;
-  //       break;
-  //     }
-  //     Console.WriteLine("Oh no! The garage is full!");
-  //   }
-  // }
+  public void AddNewVehicle(Vehicle newVehicle)
+  {
+    int availableSpace = CheckForAvailableSpaces();
+    if (availableSpace == 0)
+    {
+      Console.WriteLine("Oh no, the garage is full!");
+    }
+    
+    for (int i = 0; i <= Vehicles.Length; i++)
+    {
+      if (Vehicles[i] == null)
+      {
+        Vehicles[i] = newVehicle;
+        Console.WriteLine("Vehicle was added successfully!");
+        return;
+      }
+      else
+      {
+        continue;
+      }
+    }
+  }
+
+  public Vehicle FindVehicleByRegistrationNumber(string regNumber)
+  {
+    var foundIndex = Array.FindIndex(Vehicles, v => v != null && v.RegistryNumber == regNumber);
+    if (foundIndex == -1)
+    {
+      Console.WriteLine("Could not find a vehicle with that registration number.");
+      return null;
+    }
+
+    Console.WriteLine("Found vehicle");
+    return Vehicles[foundIndex];
+
+  }
+
+  public void RemoveVehicleByRegistrationNUmber(string regNumber)
+  {
+    var foundIndex = Array.FindIndex(Vehicles, v => v != null && v.RegistryNumber == regNumber);
+    if (foundIndex == -1)
+    {
+      Console.WriteLine("Could not find a vehicle with that registration number.");
+      return;
+    }
+
+    Vehicles[foundIndex] = null;
+    Console.WriteLine($"Vehicle with registration number: {regNumber} has been removed");
+  }
+
+  public int CheckForAvailableSpaces()
+  {
+    Vehicle[] availableSpots = Array.FindAll(Vehicles, v => v == null);
+    return availableSpots.Length;
+    
+  }
+
+  public void CountVehicleTypes()
+  {
+    int amountOfCars = 0;
+    int amountOfBuses = 0;
+    int amountOfAirPlanes = 0;
+    int amountOfBoats = 0;
+    int amountOfMotorcycles = 0;
+    foreach (var v in Vehicles)
+    {
+      if (v == null)
+      {
+        continue;
+      }
+      else if (v.GetType() == typeof(Car))
+      {
+        amountOfCars++;
+      }
+      else if (v.GetType() == typeof(Bus))
+      {
+        amountOfBuses++;
+      }
+      else if (v.GetType() == typeof(Airplane))
+      {
+        amountOfAirPlanes++;
+      }
+      else if (v.GetType() == typeof(Boat))
+      {
+        amountOfBoats++;
+      }
+      else if (v.GetType() == typeof(Motorcycle))
+      {
+        amountOfMotorcycles++;
+      }
+    }
+
+    Console.WriteLine("Currently these vehicles are parked in the garage: ");
+    Console.WriteLine($"Cars: {amountOfCars}");
+    Console.WriteLine($"Buses: {amountOfBuses}");
+    Console.WriteLine($"Airplanes: {amountOfAirPlanes}");
+    Console.WriteLine($"Boats: {amountOfBoats}");
+    Console.WriteLine($"Motorcycles: {amountOfMotorcycles}");
+  }
 
 }
