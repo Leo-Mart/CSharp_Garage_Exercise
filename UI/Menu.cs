@@ -16,25 +16,32 @@ public class Menu
     Console.WriteLine("***********************************");
     Console.WriteLine("*********** The Garage ************");
     Console.WriteLine("***********************************\n\n");
+    Console.ResetColor();
   }
 
   public static void DisplayStartMenu()
   {
+    Console.ForegroundColor = ConsoleColor.Green;
     Console.WriteLine("********************");
     Console.WriteLine("* Select an action *");
     Console.WriteLine("********************\n");
 
     Console.WriteLine("1: Create a garage");
+    Console.WriteLine("2: Load an existing garage");
     Console.WriteLine("9: Quit application");
+    Console.ResetColor();
   }
 
   public static Garage HandleCreateGarage()
   {
+    Console.WriteLine("What is the name of the garage?");
+    string name = InputUtils.ValidateStringInput();
+
     Console.WriteLine("How many vehicles should the garage fit?");
 
     int garageSize = InputUtils.ValidateIntInput();
 
-    Garage garage = new Garage(garageSize);
+    Garage garage = new Garage(garageSize, name);
 
     Console.WriteLine("Would you like to add vehicles as well? yes/no");
 
@@ -83,6 +90,10 @@ public class Menu
     do
     {
       Console.ForegroundColor = ConsoleColor.White;
+      Console.WriteLine("***********************************");
+      Console.WriteLine($"*********** {g.Name} ************");
+      Console.WriteLine("***********************************\n\n");
+
       Console.WriteLine("********************");
       Console.WriteLine("* Select an action *");
       Console.WriteLine("********************");
@@ -93,7 +104,7 @@ public class Menu
       Console.WriteLine("4: List available vehicle types");
       Console.WriteLine("5: Find vehicle by registrynumber");
       Console.WriteLine("6: Find vehicle by search term");
-      Console.WriteLine("9: Quit application");
+      Console.WriteLine("9: Return to garage menu");
 
       userSelection = InputUtils.ValidateStringInput();
 
@@ -124,7 +135,7 @@ public class Menu
           Console.WriteLine(foundVehicle.DisplayDetails());
           break;
         case "6":
-          
+
           Console.WriteLine("Enter your filters");
           Console.WriteLine("Vehicle type, enter 'none' to ignore type: ");
           string vehicleType = InputUtils.ValidateStringInput();
@@ -165,6 +176,7 @@ public class Menu
           break;
 
       }
+      Console.ResetColor();
     } while (showSubMenu);
 
   }

@@ -6,7 +6,8 @@ namespace Garagev1.Garages;
 
 public class Garage
 {
-  private static Vehicle[] vehicles;
+  private string name;
+  private Vehicle[] vehicles;
   public Vehicle[] Vehicles
   {
     get {return vehicles;}
@@ -16,9 +17,19 @@ public class Garage
     }
   }
 
-  public Garage(int sizeOfGarage)
+  public string Name
+  {
+    get {return name;}
+    set
+    {
+      name = value;
+    }
+  }
+
+  public Garage(int sizeOfGarage, string name)
   {
     Vehicles = new Vehicle[sizeOfGarage];
+    Name = name;
   }
 
   public void ListAllVehicles()
