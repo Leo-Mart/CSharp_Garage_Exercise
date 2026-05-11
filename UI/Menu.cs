@@ -27,7 +27,8 @@ public class Menu
     Console.WriteLine("********************\n");
 
     Console.WriteLine("1: Create a garage");
-    Console.WriteLine("2: Load an existing garage");
+    Console.WriteLine("2: Switch between garages");
+    Console.WriteLine("3: Load a garage from file");
     Console.WriteLine("9: Quit application");
     Console.ResetColor();
   }
@@ -104,6 +105,7 @@ public class Menu
       Console.WriteLine("4: List available vehicle types");
       Console.WriteLine("5: Find vehicle by registrynumber");
       Console.WriteLine("6: Find vehicle by search term");
+      Console.WriteLine("7: Save garage information to file.");
       Console.WriteLine("9: Return to garage menu");
 
       userSelection = InputUtils.ValidateStringInput();
@@ -167,6 +169,10 @@ public class Menu
               Console.WriteLine(v.DisplayDetails());
             }
           }
+          break;
+        case "7":
+          Console.WriteLine("Saving garage info to file...");
+          FileUtils.SaveToFile(g);
           break;
         case "9":
           showSubMenu = false;

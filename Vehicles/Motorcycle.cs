@@ -23,4 +23,9 @@ public class Motorcycle : Vehicle
   {
     return $"{GetType().Name}\nRegistry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nMotorcycle Brand: {Brand}\n";
   }
+
+  public override string PrintFileDetails()
+  {
+    return $"type:{GetType().Name};registryNumber:{RegistryNumber};color:{Color};numberOfWheels:{NumberOfWheels};brand:{Brand}";
+  }
 }

@@ -48,4 +48,9 @@ public abstract class Vehicle
   {
     return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\n";
   }
+
+  public virtual string PrintFileDetails()
+  {
+    return $"type:{GetType().Name};registryNumber:{RegistryNumber};color:{Color};numberOfWheels:{NumberOfWheels}";
+  }
 }

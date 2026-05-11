@@ -23,4 +23,9 @@ public class Airplane : Vehicle
   {
     return $"{GetType().Name}\nRegistry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nTotal Length: {Length}\n";
   }
+
+  public override string PrintFileDetails()
+  {
+    return $"type:{GetType().Name};registryNumber:{RegistryNumber};color:{Color};numberOfWheels:{NumberOfWheels};length:{Length}";
+  }
 }

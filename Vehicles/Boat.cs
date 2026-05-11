@@ -23,4 +23,9 @@ public class Boat : Vehicle
   {
     return $"{GetType().Name}\nRegistry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nIs a Sailboat: {HasSails}\n";
   }
+
+  public override string PrintFileDetails()
+  {
+    return $"type:{GetType().Name};registryNumber:{RegistryNumber};color:{Color};numberOfWheels:{NumberOfWheels};hasSails:{HasSails}";
+  }
 }
