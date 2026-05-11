@@ -12,7 +12,7 @@ internal class InputUtils
 
     if (string.IsNullOrEmpty(userInput))
     {
-      Console.WriteLine("Please enter a valid choice!");
+      ErrorUtils.PrintError("Please enter a valid choice!");
       ValidateStringInput();
     } 
 
@@ -27,11 +27,21 @@ internal class InputUtils
 
     if (!success)
     {
-      Console.WriteLine("Please enter a valid choice!");
+      ErrorUtils.PrintError("Please enter a valid choice!");
       ValidateIntInput();
     }
 
     return userInput;
   }
 
+}
+
+internal class ErrorUtils
+{
+  public static void PrintError(string errMsg)
+  {
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine($"\n{errMsg}\n");
+    Console.ResetColor();
+  }
 }

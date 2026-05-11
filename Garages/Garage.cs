@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using Garagev1.Utilities;
 using Garagev1.Vehicles;
 
 namespace Garagev1.Garages;
@@ -36,7 +37,8 @@ public class Garage
   {
     if (CheckForAvailableSpaces() == Vehicles.Length)
     {
-      Console.WriteLine("There are currently no vehicles in the garage!");
+      ErrorUtils.PrintError("There are currently no vehicles in the garage!");
+
     }
 
     Console.WriteLine("Current Vehicles in the garage: ");
@@ -79,7 +81,7 @@ public class Garage
     var foundIndex = Array.FindIndex(Vehicles, v => v != null && v.RegistryNumber == regNumber);
     if (foundIndex == -1)
     {
-      Console.WriteLine("Could not find a vehicle with that registration number.");
+      ErrorUtils.PrintError("Could not find a vehicle with that registration number.");
       return null;
     }
 
@@ -93,7 +95,7 @@ public class Garage
     var foundIndex = Array.FindIndex(Vehicles, v => v != null && v.RegistryNumber == regNumber);
     if (foundIndex == -1)
     {
-      Console.WriteLine("Could not find a vehicle with that registration number.");
+      ErrorUtils.PrintError("Could not find a vehicle with that registration number.");
       return;
     }
 

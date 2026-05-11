@@ -61,13 +61,13 @@ public class Menu
 
     if (numberOfVehicles > garageSize)
     {
-      Console.WriteLine("Too large, so automatically set to max garage size");
+      ErrorUtils.PrintError("Too large, so automatically set to max garage size");
       numberOfVehicles = garageSize;
 
     }
     else if (numberOfVehicles < 0)
     {
-      Console.WriteLine("Nope. You can't add negative amount of vehicles");
+      ErrorUtils.PrintError("A Garage can't have a negative amount of vehicles, assuming 0.");
       numberOfVehicles = 0;
     }
 
@@ -235,7 +235,7 @@ public class Menu
         break;
 
       default:
-        Console.WriteLine("Did not recognize that vehicle type, try again.");
+        ErrorUtils.PrintError("Did not recognize that vehicle type, try again.");
         break;
     }
   }

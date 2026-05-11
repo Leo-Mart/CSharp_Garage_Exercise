@@ -48,7 +48,7 @@ do
     case "9":
       break;
     default:
-      Console.WriteLine("Unrecoqnized command, try again.");
+      ErrorUtils.PrintError("Unrecoqnized command, try again.");
       break;
   }
   
