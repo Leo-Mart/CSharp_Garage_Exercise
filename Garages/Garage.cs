@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using Garagev1.Vehicles;
 
 namespace Garagev1.Garages;
@@ -139,4 +140,35 @@ public class Garage
     Console.WriteLine($"Motorcycles: {amountOfMotorcycles}");
   }
 
+  public Vehicle[] SearchForVehiclesBySearchTerm(string type, string color, int wheels)
+  {
+
+    
+    if (!string.IsNullOrEmpty(type) && type == "vehicle" && !string.IsNullOrEmpty(color) && wheels != 0)
+    {
+      return Array.FindAll(Vehicles, v => v != null && v.Color == color && v.NumberOfWheels == wheels && v.GetType().BaseType == typeof(Vehicle));  
+    } 
+    else if (!string.IsNullOrEmpty(type) && type == "vehicle" && !string.IsNullOrEmpty(color))
+    {
+      return Array.FindAll(Vehicles, v => v != null && v.Color == color && v.GetType().BaseType == typeof(Vehicle));  
+    } 
+    else if (!string.IsNullOrEmpty(type) && type == "vehicle")
+    {
+      return Array.FindAll(Vehicles, v => v != null && v.GetType().BaseType == typeof(Vehicle));  
+    } 
+    else if (!string.IsNullOrEmpty(type) && !string.IsNullOrEmpty(color) && wheels != 0)
+    {
+      return Array.FindAll(Vehicles, v => v != null && v.Color == color && v.NumberOfWheels == wheels && v.GetType().Name.Equals(type, StringComparison.OrdinalIgnoreCase));      
+    } 
+    else if (!string.IsNullOrEmpty(type) && !string.IsNullOrEmpty(color))
+    {
+      return Array.FindAll(Vehicles, v => v != null && v.Color == color && v.GetType().Name.Equals(type, StringComparison.OrdinalIgnoreCase));  
+    } 
+    else if (!string.IsNullOrEmpty(type))
+    {
+      return Array.FindAll(Vehicles, v => v != null && v.GetType().Name.Equals(type, StringComparison.OrdinalIgnoreCase));       
+    }
+
+    return null;
+  }
 }

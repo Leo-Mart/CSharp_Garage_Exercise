@@ -16,11 +16,11 @@ public class Motorcycle : Vehicle
   }
   public Motorcycle(string registryNumber, string color, int numberOfWheels, string brand) : base(registryNumber, color, numberOfWheels)
   {
-    this.Brand = brand;
+    Brand = brand;
   }
 
   public override string DisplayDetails()
   {
-    return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nMotorcycle Brand: {Brand}";
+    return $"{GetType().Name}\nRegistry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nMotorcycle Brand: {Brand}\n";
   }
 }

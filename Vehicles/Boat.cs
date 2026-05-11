@@ -21,6 +21,6 @@ public class Boat : Vehicle
 
   public override string DisplayDetails()
   {
-    return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nIs a Sailboat: {HasSails}";
+    return $"{GetType().Name}\nRegistry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nIs a Sailboat: {HasSails}\n";
   }
 }

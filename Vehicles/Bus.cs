@@ -21,6 +21,6 @@ public class Bus : Vehicle
 
   public override string DisplayDetails()
   {
-    return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nNumber of Seats: {seats}";
+    return $"{GetType().Name}\nRegistry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nNumber of Seats: {seats}\n";
   }
 }

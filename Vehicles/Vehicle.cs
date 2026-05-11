@@ -2,7 +2,7 @@ using System;
 
 namespace Garagev1.Vehicles;
 
-public class Vehicle
+public abstract class Vehicle
 {
   private string registryNumber;
   private string color;

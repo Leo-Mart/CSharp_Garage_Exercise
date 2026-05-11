@@ -21,6 +21,6 @@ public class Airplane : Vehicle
 
   public override string DisplayDetails()
   {
-    return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nTotal Length: {Length}";
+    return $"{GetType().Name}\nRegistry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nTotal Length: {Length}\n";
   }
 }

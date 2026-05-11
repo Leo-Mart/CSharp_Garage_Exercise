@@ -23,6 +23,6 @@ public class Car : Vehicle
 
   public override string DisplayDetails()
   {
-    return $"Registry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nNumber of Doors: {NumberOfDoors}";
+    return $"{GetType().Name}\nRegistry Number: {RegistryNumber}\nColor:{Color}\nNumber Of Wheels: {NumberOfWheels}\nNumber of Doors: {NumberOfDoors}\n";
   }
 }

@@ -54,15 +54,14 @@ public class Menu
 
     if (numberOfVehicles > garageSize)
     {
-      Console.WriteLine("Nope that is bigger than the garage.");
-      //TODO: handle this gracefully
-      return garage;
+      Console.WriteLine("Too large, so automatically set to max garage size");
+      numberOfVehicles = garageSize;
+
     }
     else if (numberOfVehicles < 0)
     {
       Console.WriteLine("Nope. You can't add negative amount of vehicles");
-      //TODO: handle this gracefully.
-      return garage;
+      numberOfVehicles = 0;
     }
 
     for (int i = 1; i <= numberOfVehicles; i++)
@@ -125,7 +124,38 @@ public class Menu
           Console.WriteLine(foundVehicle.DisplayDetails());
           break;
         case "6":
-          Console.WriteLine("Not yet implemented");
+          
+          Console.WriteLine("Enter your filters");
+          Console.WriteLine("Vehicle type, enter 'none' to ignore type: ");
+          string vehicleType = InputUtils.ValidateStringInput();
+          if (vehicleType == "none")
+          {
+            vehicleType = "vehicle";
+          }
+
+          Console.WriteLine("Vehicle color, enter 'none' to ignore color: ");
+          string vehicleColor = InputUtils.ValidateStringInput();
+          if (vehicleColor == "none")
+          {
+            vehicleColor = "";
+          }
+
+          Console.WriteLine("Number of wheels: ");
+          int wheels = InputUtils.ValidateIntInput();
+
+          Vehicle[] foundVehicles = g.SearchForVehiclesBySearchTerm(vehicleType, vehicleColor, wheels);
+          if (foundVehicles.Length == 0)
+          {
+            Console.WriteLine("found no matches");
+          }
+          else
+          {
+            Console.WriteLine("Found matches: ");
+            foreach (var v in foundVehicles)
+            {
+              Console.WriteLine(v.DisplayDetails());
+            }
+          }
           break;
         case "9":
           showSubMenu = false;
